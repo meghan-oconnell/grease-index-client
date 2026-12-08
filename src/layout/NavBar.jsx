@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 export default function NavBar() {
   return (
     <header>
-      <nav className="nav-bar">
+      <nav>
         <NavLink to="/" className="grease-index-logo">
           The Grease Index
         </NavLink>

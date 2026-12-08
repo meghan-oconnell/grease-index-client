@@ -8,11 +8,17 @@
   --pear-green: #aec95c;
 }
 
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 body {
   font-family: Overpass, sans-serif;
-  padding: 1rem;
   color: var(--dark-color);
   background-color: var(--background-color);
+  margin: 0;
 }
 
 main {
@@ -29,6 +35,32 @@ button {
   padding: 0.75rem;
 }
 
+/* layout - nav bar */
+nav {
+  background-color: var(--dark-color);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 1.5rem 4rem 0.75rem;
+}
+
+nav a {
+  color: var(--background-color);
+  font-weight: 200;
+  text-decoration: none;
+}
+
+.grease-index-logo {
+  font-weight: 350;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 /* layout - home structure */
 .home-pg {
   width: 100%;
@@ -36,6 +68,11 @@ button {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-height: 120vh;
+}
+
+.top-question {
+  margin-top: 2.5rem;
 }
 
 .hero {
@@ -48,11 +85,23 @@ button {
   width: 360%;
 }
 
-.blurb {
-  /* width: 90%; */
-}
-
 /* layout - service posts */
 .service-posts-table {
   text-align: left;
+}
+
+/* layout - footer */
+footer {
+  background-color: var(--dark-color);
+  width: 100%;
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: auto;
+}
+
+footer a {
+  color: var(--background-color);
+  font-weight: 200;
+  padding: 0 5%;
+  text-decoration: none;
 }

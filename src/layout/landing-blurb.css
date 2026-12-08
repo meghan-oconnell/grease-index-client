@@ -1,0 +1,6 @@
+.blurb {
+  background-color: var(--light-yellow);
+  border: 1px solid;
+  border-radius: 18px;
+  padding: 0.5rem 1rem;
+}

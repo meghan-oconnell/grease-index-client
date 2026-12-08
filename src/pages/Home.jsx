@@ -1,13 +1,19 @@
 import RegisterLoginNudge from "../auth/RegisterLoginNudge";
 import ServicePostsTable from "../service-posts/ServicePostsTable";
 import ServicePostSearch from "../service-posts/ServicePostsSearch";
+import LandingBlurb from "../layout/LandingBlurb";
 
 export default function Home() {
   return (
-    <>
-      <ServicePostSearch></ServicePostSearch>
-      <ServicePostsTable></ServicePostsTable>
+    <section className="home-pg">
+      <h1 className="top-question">What are people paying for car repairs?</h1>
+      <div className="hero">
+        <ServicePostSearch></ServicePostSearch>
+        <LandingBlurb></LandingBlurb>
+      </div>
       <RegisterLoginNudge></RegisterLoginNudge>
-    </>
+      <h2>Recent reports</h2>
+      <ServicePostsTable></ServicePostsTable>
+    </section>
   );
 }

@@ -32,7 +32,7 @@ button {
   font-family: Overpass, sans-serif;
   border: none;
   border-radius: 50px;
-  padding: 0.75rem;
+  padding: 0.75rem 2rem;
 }
 
 /* layout - nav bar */
@@ -85,7 +85,28 @@ nav a {
   width: 360%;
 }
 
-/* layout - service posts */
+/* layout - service posts search */
+
+/* layout - login or register nudge */
+.nudge {
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.charged-question {
+  margin-block: 0.3rem;
+  font-weight: 450;
+  font-size: 1.1rem;
+}
+
+.login-prompt {
+  margin-block: 0.15rem;
+  font-size: 0.9rem;
+}
+
+/* layout - service posts table */
 .service-posts-table {
   text-align: left;
 }

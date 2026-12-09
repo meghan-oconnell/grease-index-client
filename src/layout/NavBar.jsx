@@ -1,15 +1,17 @@
-import { NavLink, Link } from "react-router";
+import { NavLink } from "react-router";
 
 export default function NavBar() {
   return (
     <header>
-      <h1>
-        <Link to="/">The Grease Index</Link>
-      </h1>
       <nav>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/login">Login</NavLink>
-        <NavLink to="/account">My Account</NavLink>
+        <NavLink to="/" className="grease-index-logo">
+          The Grease Index
+        </NavLink>
+        <div className="nav-links">
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/login">Login</NavLink>
+          <NavLink to="/account">My Account</NavLink>
+        </div>
       </nav>
     </header>
   );

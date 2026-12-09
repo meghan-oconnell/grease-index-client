@@ -1,7 +1,7 @@
 export default function ServicePostRow() {
   return (
     <tr>
-      <td>Service</td>
+      <td className="first-column-value">Service</td>
       <td>Location</td>
       <td>Car</td>
       <td>Date</td>

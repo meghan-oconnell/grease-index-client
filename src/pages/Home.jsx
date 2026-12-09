@@ -12,7 +12,7 @@ export default function Home() {
         <LandingBlurb></LandingBlurb>
       </div>
       <RegisterLoginNudge></RegisterLoginNudge>
-      <h2>Recent reports</h2>
+      <h2 className="recent-header">Recent reports</h2>
       <ServicePostsTable></ServicePostsTable>
     </section>
   );

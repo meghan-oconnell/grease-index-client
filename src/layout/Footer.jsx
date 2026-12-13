@@ -5,7 +5,7 @@ export default function Footer() {
     <footer>
       <Link to="/about">About</Link>
       <Link to="/about#flagging">What happens to flagged posts?</Link>
-      <Link to="/about#support">Contact Support</Link>
+      <Link to="/about#support">Contact</Link>
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 
 import { getServices } from "../api/services.js";
+import { states } from "../data/states.js";
 import "./service-posts.css";
 
 export default function ServicePostSearch() {
@@ -41,9 +42,13 @@ export default function ServicePostSearch() {
           State:
           <select name="state">
             <option value="">Choose a State...</option>
-            <option value="CA">California</option>
-            <option value="OR">Oregon</option>
-            <option value="WI">Wisconsin</option>
+            {states.map((state) => {
+              return (
+                <option key={state} value={state}>
+                  {state}
+                </option>
+              );
+            })}
           </select>
         </label>
         <label>

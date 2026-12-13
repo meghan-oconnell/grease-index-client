@@ -1,6 +1,19 @@
+import { useState, useEffect } from "react";
+
+import { getServices } from "../api/services.js";
 import "./service-posts.css";
 
 export default function ServicePostSearch() {
+  const [services, setServices] = useState([]);
+  useEffect(() => {
+    const fetchServices = async () => {
+      const services_data = await getServices();
+      setServices(services_data);
+    };
+
+    fetchServices();
+  });
+
   return (
     <form action="" className="service-search-form">
       <h2 className="search-service-prompt">Find a price...</h2>
@@ -9,6 +22,14 @@ export default function ServicePostSearch() {
           Service:
           <select name="service">
             <option value="">Choose a service...</option>
+            {services.map((service) => {
+              return (
+                <option key={service.id} value={service.id}>
+                  {service.name}
+                </option>
+              );
+            })}
+
             <option value="ex1-tire-rotation">Tire rotation</option>
             <option value="ex2-coolant-flush">Coolant flush</option>
             <option value="ex3-battery-replacement">Battery replacement</option>

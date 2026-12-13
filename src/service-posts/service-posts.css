@@ -5,11 +5,6 @@
   border-radius: 18px;
 }
 
-/* results table */
-.service-posts-table {
-  background-color: var(--secondary-background-color);
-}
-
 .service-posts-table th {
   background-color: var(--dark-color);
   color: var(--secondary-background-color);

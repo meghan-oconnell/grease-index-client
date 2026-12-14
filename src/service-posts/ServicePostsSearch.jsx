@@ -11,9 +11,8 @@ export default function ServicePostSearch() {
       const services_data = await getServices();
       setServices(services_data);
     };
-
     fetchServices();
-  });
+  }, []);
 
   return (
     <form action="" className="service-search-form">

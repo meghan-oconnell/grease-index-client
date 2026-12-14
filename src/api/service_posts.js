@@ -1,9 +1,8 @@
-import { API } from "../constants.js";
-import axios from "axios";
+import { API } from "./client.js";
 
 export async function getServicePosts() {
   try {
-    const { data } = await axios.get(API + "/service-posts");
+    const { data } = await API.get("/service-posts");
     return data;
   } catch (error) {
     console.error(error);

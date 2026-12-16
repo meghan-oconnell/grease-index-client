@@ -12,7 +12,7 @@ async function authorizeMe() {
     headers: { Authorization: `Bearer ${token}` },
   });
 
-  return data.user;
+  return data;
 }
 
 export function AuthProvider({ children }) {
@@ -20,15 +20,17 @@ export function AuthProvider({ children }) {
 
   const login = async (credentials) => {
     const { data } = await API.post("/users/login", credentials);
+    console.log("login:", data);
     window.localStorage.setItem("token", data.token);
-    const me = authorizeMe();
+    const me = await authorizeMe();
+    console.log("me:", me);
     setUser(me);
   };
 
   const register = async (newUser) => {
     const { data } = await API.post("/users/register", newUser);
     window.localStorage.setItem("token", data.token);
-    const me = authorizeMe();
+    const me = await authorizeMe();
     setUser(me);
   };
 
@@ -44,7 +46,7 @@ export function AuthProvider({ children }) {
       }
     };
     checkToken();
-  }, [user]);
+  }, []);
 
   const value = { user, login, register, logout };
 

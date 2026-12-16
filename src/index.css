@@ -20,10 +20,23 @@ body {
   background-color: var(--background-color);
   margin: 0;
 }
+a {
+  color: var(--dark-color);
+}
 
 main {
-  max-width: 1000px;
-  margin: 0 auto;
+  width: min(100% - 3rem, 1200px);
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+
+h1 {
+  margin-top: 2.5rem;
+  font-size: 2.5rem;
+}
+
+h2 {
+  margin-top: 2rem;
 }
 
 button {
@@ -37,6 +50,26 @@ button {
   font-size: 1rem;
 }
 
+input,
+select {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  height: 2rem;
+  border: 1px solid;
+  border-radius: 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+input::placeholder {
+  color: var(--dark-color);
+}
+
+select {
+  appearance: none;
+}
+
 /* layout - nav bar */
 nav {
   background-color: var(--dark-color);
@@ -47,20 +80,26 @@ nav {
 }
 
 nav a {
-  color: var(--background-color);
-  font-weight: 200;
+  color: var(--secondary-background-color);
+  font-weight: 300;
   text-decoration: none;
 }
 
 .grease-index-logo {
-  font-weight: 350;
-  font-size: 1.2rem;
+  font-weight: 400;
+  font-size: 1.55rem;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+}
+
+.nav-button {
+  border: 1px solid;
+  border-radius: 25px;
+  padding: 0.5rem 1rem;
 }
 
 /* layout - home structure */
@@ -73,23 +112,21 @@ nav a {
   min-height: 120vh;
 }
 
-.top-question {
-  margin-top: 2.5rem;
-}
-
 .hero {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
   gap: 1rem;
 }
 
 /* layout - service posts search */
 .service-search-form {
-  width: 360%;
   padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  background-color: var(--secondary-background-color);
+  border: 1px solid;
+  border-radius: 18px;
 }
 
 .search-service-prompt {
@@ -97,23 +134,29 @@ nav a {
   margin-block-end: 0;
 }
 
-.service-input {
-  font-size: 1rem;
-}
-
 .location-inputs {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-  font-size: 1rem;
 }
 
-.service-input select,
-.location-inputs select,
-.location-inputs input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.3rem;
+/* layout - landing blurb */
+.blurb {
+  background-color: var(--light-yellow);
+  border: 1px solid;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 1.25rem;
+}
+.blurb h4 {
+  margin-block-end: 0.6rem;
+}
+
+.blurb p {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 /* layout - login or register nudge */
@@ -161,8 +204,12 @@ thead th {
   top: 5px;
   z-index: 2;
 }
-
 .service-posts-table th {
+  background-color: var(--dark-color);
+  color: var(--secondary-background-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
   padding: 0.65rem 0;
 }
 
@@ -196,8 +243,48 @@ footer {
 }
 
 footer a {
-  color: var(--background-color);
+  color: var(--secondary-background-color);
   font-weight: 200;
   padding: 0 5%;
   text-decoration: none;
+}
+
+/* Auth */
+.auth-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.auth-form {
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: clamp(280px, 35vw, 380px);
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form h3 {
+  margin-top: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.auth-form input {
+  margin-bottom: 1.25rem;
+}
+
+.login-form {
+  background-color: var(--secondary-background-color);
+}
+
+.register-form {
+  background-color: var(--pear-green);
 }

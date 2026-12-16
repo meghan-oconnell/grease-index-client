@@ -1,15 +1,10 @@
-import "./landing-blurb.css";
-
 export default function LandingBlurb() {
   return (
     <section className="blurb">
-      <h5>Lorem ipsum dolor sit...</h5>
+      <h4>What is this?</h4>
       <p>
-        amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-        dolore eu fugiat nulla pariatur.
+        See what people near you paid for the same repair. Next time you get
+        your car serviced, share what you paid to help driver knows what's fair.
       </p>
     </section>
   );

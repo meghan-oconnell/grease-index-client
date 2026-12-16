@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 
 import { getServices } from "../api/services.js";
 import { states } from "../data/states.js";
-import "./service-posts.css";
 
 export default function ServicePostSearch() {
   const [services, setServices] = useState([]);
@@ -52,7 +51,7 @@ export default function ServicePostSearch() {
         </label>
         <label>
           Zip:
-          <input name="zip" />
+          <input name="zip" placeholder="Type zipcode..." />
         </label>
       </div>
 

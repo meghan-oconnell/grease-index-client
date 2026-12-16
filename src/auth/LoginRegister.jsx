@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from "./AuthContext.jsx";
 
 export default function LoginRegister() {
-  const { user, login, register } = useAuth();
+  const { login, register } = useAuth();
   const navigate = useNavigate();
 
   const [loginError, setLoginError] = useState(null);

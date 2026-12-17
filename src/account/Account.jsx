@@ -18,7 +18,9 @@ export default function Account() {
           <section className="account-container">
             <div className="user-container">
               <h2>What you've reported</h2>
-              <ServicePostsTable></ServicePostsTable>
+              <ServicePostsTable
+                filters={{ user_id: user.id }}
+              ></ServicePostsTable>
               <div className="user-sub-container">
                 <AccountInfo></AccountInfo>
                 <div className="posts-info-container">

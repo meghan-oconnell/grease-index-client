@@ -3,17 +3,24 @@ import { useState, useEffect } from "react";
 import ServicePostRow from "./ServicePostRow";
 import { getServicePosts } from "../api/service_posts.js";
 
-export default function ServicePostsTable() {
-  const [servicePosts, setSetPosts] = useState([]);
+export default function ServicePostsTable({ filters = {} }) {
+  const [servicePosts, setSetServicePosts] = useState([]);
+
+  const { user_id, service_id, state, zip_code } = filters;
 
   useEffect(() => {
     const fetchServicePosts = async () => {
-      const service_posts_data = await getServicePosts();
-      setSetPosts(service_posts_data);
+      const service_posts_data = await getServicePosts({
+        user_id,
+        service_id,
+        state,
+        zip_code,
+      });
+      setSetServicePosts(service_posts_data);
     };
 
     fetchServicePosts();
-  }, []);
+  }, [user_id, service_id, state, zip_code]);
 
   return (
     <div className="table-container">
@@ -28,13 +35,19 @@ export default function ServicePostsTable() {
           </tr>
         </thead>
         <tbody>
-          {servicePosts.map((service_post) => {
-            return (
-              <tr key={service_post.id}>
-                <ServicePostRow service_post={service_post}></ServicePostRow>
-              </tr>
-            );
-          })}
+          {servicePosts.length > 0 ? (
+            servicePosts.map((service_post) => {
+              return (
+                <tr key={service_post.id}>
+                  <ServicePostRow service_post={service_post}></ServicePostRow>
+                </tr>
+              );
+            })
+          ) : (
+            <tr>
+              <td className="no-posts">No posts yet.</td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>

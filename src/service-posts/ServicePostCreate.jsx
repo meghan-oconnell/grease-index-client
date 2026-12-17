@@ -60,6 +60,7 @@ export default function ServicePostCreate() {
           Zip:
           <input name="zip" placeholder="Type zipcode..." />
         </label>
+        <button className="btn-create-service-post">Create posting</button>
       </div>
     </form>
   );

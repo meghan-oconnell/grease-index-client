@@ -16,7 +16,7 @@ async function authorizeMe() {
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState();
 
   const login = async (credentials) => {
     const { data } = await API.post("/users/login", credentials);
@@ -25,6 +25,7 @@ export function AuthProvider({ children }) {
     const me = await authorizeMe();
     console.log("me:", me);
     setUser(me);
+    console.log("user:", user);
   };
 
   const register = async (newUser) => {
@@ -40,12 +41,29 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
-    const checkToken = () => {
-      if (window.localStorage.getItem("token")) {
-        authorizeMe();
+    let active = true;
+
+    async function loadUser() {
+      try {
+        const currentUser = await authorizeMe();
+        if (active) setUser(currentUser);
+      } catch (error) {
+        if (!active) return;
+
+        if (error.response?.status === 401) {
+          window.localStorage.removeItem("token");
+          setUser(null);
+        } else {
+          console.log("Could not load user: ", error);
+        }
       }
+    }
+
+    loadUser();
+
+    return () => {
+      active = false;
     };
-    checkToken();
   }, []);
 
   const value = { user, login, register, logout };

@@ -3,7 +3,11 @@ import { useState, useEffect } from "react";
 import ServicePostRow from "./ServicePostRow";
 import { getServicePosts } from "../api/service_posts.js";
 
-export default function ServicePostsTable({ filters = {} }) {
+export default function ServicePostsTable({
+  filters = {},
+  refreshPosts,
+  onCountLoaded,
+}) {
   const [servicePosts, setSetServicePosts] = useState([]);
 
   const { user_id, service_id, state, zip_code } = filters;
@@ -17,10 +21,11 @@ export default function ServicePostsTable({ filters = {} }) {
         zip_code,
       });
       setSetServicePosts(service_posts_data);
+      onCountLoaded?.(service_posts_data.length);
     };
 
     fetchServicePosts();
-  }, [user_id, service_id, state, zip_code]);
+  }, [user_id, service_id, state, zip_code, refreshPosts]);
 
   return (
     <div className="table-container">

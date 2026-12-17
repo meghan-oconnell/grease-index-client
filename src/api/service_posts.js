@@ -9,3 +9,16 @@ export async function getServicePosts(filters = {}) {
     return [];
   }
 }
+
+export async function createServicePost(values = {}) {
+  const token = window.localStorage.getItem("token");
+  try {
+    const { data } = await API.post("/service-posts", values, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}

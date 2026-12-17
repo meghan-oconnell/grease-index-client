@@ -24,7 +24,7 @@ export default function ServicePostSearch({ onSearch }) {
   return (
     <form action={trySearch} className="service-search-form">
       <h2 className="search-service-prompt">Find a price...</h2>
-      <div className="service-input">
+      <div className="service-inputs">
         <label htmlFor="service">
           Service:
           <select name="service">

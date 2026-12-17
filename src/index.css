@@ -297,7 +297,7 @@ footer a {
 }
 
 .login-form {
-  background-color: var(--secondary-background-color);
+  background-color: var(--light-yellow);
 }
 
 .register-form {
@@ -307,7 +307,7 @@ footer a {
 /* Account pg */
 .account-container {
   display: grid;
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: 2fr 3fr;
   gap: 1.5rem;
 }
 
@@ -371,14 +371,35 @@ footer a {
   border-radius: 18px;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.5rem 1.25rem;
+  padding: 1.3rem;
   background-color: var(--pear-green);
+}
+
+.service-post-create-form .service-inputs,
+.service-post-create-form .car-inputs,
+.service-post-create-form .location-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.service-post-create-form h2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.service-post-create-form h3 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.05rem;
 }
 
 .account-post-number {
   font-size: 1.9rem;
   font-weight: 500;
+}
+
+.btn-create-service-post {
+  margin-top: 2rem;
 }
 
 /* Icons */
@@ -391,7 +412,7 @@ svg {
 
 .steering-wheel {
   background: var(--dark-color);
-  color: var(--pear-green);
+  color: var(--light-yellow);
 }
 
 .check-engine {

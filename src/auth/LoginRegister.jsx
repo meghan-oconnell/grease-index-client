@@ -47,7 +47,7 @@ export default function LoginRegister() {
           <label htmlFor="loginUsername">Username:</label>
           <input id="loginUsername" name="loginUsername" />
           <label htmlFor="loginPassword">Password:</label>
-          <input id="loginPassword" name="loginPassword" />
+          <input id="loginPassword" name="loginPassword" type="password" />
           <button>Get in</button>
           {loginError && <p role="alert">{loginError}</p>}
         </form>
@@ -57,7 +57,11 @@ export default function LoginRegister() {
           <label htmlFor="registerUsername">Pick a username:</label>
           <input id="registerUsername" name="registerUsername" />
           <label htmlFor="registerPassword">Create a password:</label>
-          <input id="registerPassword" name="registerPassword" />
+          <input
+            id="registerPassword"
+            name="registerPassword"
+            type="password"
+          />
           <button>Register</button>
           {registerError && <p role="alert">{registerError}</p>}
         </form>

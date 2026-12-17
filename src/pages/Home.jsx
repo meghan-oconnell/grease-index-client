@@ -2,6 +2,7 @@ import RegisterLoginNudge from "../auth/RegisterLoginNudge";
 import ServicePostsTable from "../service-posts/ServicePostsTable";
 import ServicePostSearch from "../service-posts/ServicePostsSearch";
 import LandingBlurb from "../layout/LandingBlurb";
+import { CheckEngineIcon } from "../icons/Icons";
 
 export default function Home() {
   return (
@@ -12,7 +13,10 @@ export default function Home() {
         <LandingBlurb></LandingBlurb>
       </div>
       <RegisterLoginNudge></RegisterLoginNudge>
-      <h2 className="recent-header">Recent reports</h2>
+      <span className="icon-header2">
+        <CheckEngineIcon></CheckEngineIcon>
+        <h2>Recent reports</h2>
+      </span>
       <ServicePostsTable></ServicePostsTable>
     </section>
   );

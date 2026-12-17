@@ -3,9 +3,9 @@
   --secondary-background-color: #ffffff;
   --dark-color: #0f0f0f;
   --grey: #e3dfea;
-  --coral-red: #ff6f66;
-  --light-yellow: #ffeb9c;
-  --pear-green: #aec95c;
+  --rose-red: #fa8280;
+  --light-yellow: #ffed66;
+  --pear-green: #d5e35b;
 }
 
 #root {
@@ -33,10 +33,6 @@ main {
 h1 {
   margin-top: 2.5rem;
   font-size: 2.5rem;
-}
-
-h2 {
-  margin-top: 2rem;
 }
 
 button {
@@ -68,6 +64,21 @@ input::placeholder {
 
 select {
   appearance: none;
+}
+
+.icon-header {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-header2 {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 /* layout - nav bar */
@@ -187,10 +198,6 @@ nav a {
   background-color: var(--secondary-background-color);
 }
 
-.recent-header {
-  margin-block-end: 0;
-}
-
 .service-posts-table {
   text-align: left;
   padding: 0.5rem 0.75rem;
@@ -287,4 +294,99 @@ footer a {
 
 .register-form {
   background-color: var(--pear-green);
+}
+
+/* Account pg */
+.account-container {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+}
+
+.user-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-container h2 {
+  margin-bottom: 0.2rem;
+}
+
+.user-container .table-container {
+  max-height: 50vh;
+}
+
+.user-sub-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.account-info-container,
+.posts-info-container {
+  border: 1px solid;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem;
+}
+
+.account-info-container {
+  background-color: var(--rose-red);
+  flex-grow: 2;
+}
+.posts-info-container {
+  background-color: var(--light-yellow);
+  flex-grow: 1;
+}
+
+.account-info-container h3,
+.account-info-container p,
+.posts-info-container p {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.post-description {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.post-description p {
+  margin-bottom: 0.5rem;
+}
+
+.service-post-create-form {
+  border: 1px solid;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 1.25rem;
+  background-color: var(--pear-green);
+}
+
+.account-post-number {
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+
+/* Icons */
+svg {
+  padding: 0.5rem;
+  border-radius: 14px;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.steering-wheel {
+  background: var(--dark-color);
+  color: var(--pear-green);
+}
+
+.check-engine {
+  background: var(--dark-color);
+  color: var(--rose-red);
 }

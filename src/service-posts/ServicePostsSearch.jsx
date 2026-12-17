@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-
 import { getServices } from "../api/services.js";
 import { states } from "../data/states.js";
 
@@ -28,10 +27,6 @@ export default function ServicePostSearch() {
                 </option>
               );
             })}
-
-            <option value="ex1-tire-rotation">Tire rotation</option>
-            <option value="ex2-coolant-flush">Coolant flush</option>
-            <option value="ex3-battery-replacement">Battery replacement</option>
           </select>
         </label>
       </div>
